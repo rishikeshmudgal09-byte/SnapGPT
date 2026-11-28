@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=380" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="window">
+    <header class="header">
+      <img src="icons/icon128.png" alt="SnapGPT Logo" style="width: 32px; height: 32px; vertical-align: middle; margin-right: 8px; border-radius: 4px;" />
+      <div class="brand">Snap<span>GPT</span></div>
+      <div class="sub">Capture. Solve. Highlight.</div>
+    </header>
+
+    <div class="quota-row">
+      <span id="quota-text">Daily quota: 0/50</span>
+      <button id="refresh-quota" class="tiny" type="button">↻</button>
+    </div>
+
+    <div class="actions">
+      <button id="capture-btn" class="btn primary" type="button">Snap it</button>
+      <button id="scrape-btn" class="btn" type="button">Solve page</button>
+      <label class="highlight-switch" id="highlight-switch-label">
+        <span class="switch-label">Highlight</span>
+        <input id="highlight-toggle" type="checkbox" checked />
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+        <span id="highlight-state-text" class="muted">ON</span>
+      </label>
+    </div>
+
+    <div class="status" id="status-text">Ready.</div>
+
+    <section class="result" id="result-panel">
+      <div class="result-title">Result</div>
+      <div id="result-body" class="result-body">No result yet.</div>
+    </section>
+
+    <section class="chat">
+      <div class="result-title">AI Chat</div>
+      <div id="chat-log" class="chat-log"></div>
+      <div class="chat-row">
+        <input id="chat-input" type="text" placeholder="Ask a follow-up..." />
+        <button id="chat-send" class="btn small" type="button">Send</button>
+      </div>
+    </section>
+
+    <details class="settings">
+      <summary>Settings</summary>
+      <h3>AI Hosting / AI Settings</h3>
+      <label>AI Provider
+        <select id="provider-select">
+          <option value="groq" selected>Groq</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="mistral">Mistral AI</option>
+          <option value="cloudflare">Cloudflare Workers AI</option>
+          <option value="cohere">Cohere</option>
+          <option value="nvidia">NVIDIA NIM</option>
+        </select>
+      </label>
+      <div class="muted">Each provider keeps its own key and model selection. Switching providers does not share or replace their settings.</div>
+      <label id="account-id-row" hidden>Cloudflare Account ID
+        <input id="account-id" type="text" placeholder="Cloudflare Account ID" autocomplete="off" />
+      </label>
+      <label id="model-provider-label">Models for Groq
+        <select id="model"><option value="qwen/qwen3.8-27b">qwen/qwen3.8-27b</option></select>
+      </label>
+      <div class="row-gap">
+        <button id="refresh-models" class="btn small" type="button">Refresh models</button>
+        <span id="model-list-status" class="muted"></span>
+      </div>
+      <label><span id="provider-key-label">Groq API key</span>
+        <input id="apikey" type="password" placeholder="Paste your Groq API key" autocomplete="new-password" />
+      </label>
+      <div id="provider-key-status" class="muted">No key saved for this provider.</div>
+      <div class="muted">Keys are saved separately in this extension’s Chrome local storage and the field is cleared after saving. The extension does not encrypt these values; they are protected by access to your browser profile.</div>
+      <button id="save-api-key" class="btn primary" type="button">Save API Key</button>
+      <div class="row-gap">
+        <button id="remove-key" class="btn small" type="button">Remove this provider key</button>
+        <button id="test-conn" class="btn small" type="button">Test Connection</button>
+      </div>
+      <label>Provider API endpoint
+        <input id="baseurl" type="text" value="https://api.groq.com/openai/v1" readonly />
+      </label>
+      <div id="provider-free-note" class="muted">Groq’s developer limits apply to free API usage. SnapGPT never enables billing or switches providers automatically.</div>
+      <label>Daily quota limit
+        <input id="quotalimit" type="number" min="1" max="1000" />
+      </label>
+      <button id="save-settings" class="btn primary" type="button">Save</button>
+      <button id="storage-test-btn" class="btn small" type="button">Test Storage</button>
+      <div id="settings-status" class="muted"></div>
+    </details>
+  </div>
+
+  <div id="build-id" class="muted">SnapGPT local build: dedicated-key-save-button</div>
+
+  <script src="lib/match.js"></script>
+  <script src="lib/settings.js"></script>
+  <script src="lib/validate.js"></script>
+  <script src="lib/answerUtils.js"></script>
+  <script src="lib/providers.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

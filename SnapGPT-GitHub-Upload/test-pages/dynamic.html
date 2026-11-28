@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dynamic</title></head><body>
+<div id="root"></div>
+<script>
+const root=document.getElementById('root');
+const h=document.createElement('h2'); h.textContent='Dynamic: Which is a mammal?'; root.appendChild(h);
+['Shark','Dolphin','Eagle','Snake'].forEach(t=>{const b=document.createElement('button'); b.textContent=t; root.appendChild(b);});
+</script>
+</body></html>

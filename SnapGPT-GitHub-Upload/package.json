@@ -1,0 +1,8 @@
+{
+  "name": "snapgpt",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/validate.test.mjs tests/match.test.mjs tests/settings.test.mjs tests/integration.test.mjs tests/providers.test.mjs tests/popup.test.mjs tests/ollamaResponse.test.mjs tests/answerUtils.test.mjs tests/highlightLifecycle.test.mjs"
+  }
+}

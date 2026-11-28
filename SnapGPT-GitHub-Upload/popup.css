@@ -1,0 +1,104 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #111318; color: #e8eaf0; width: 380px; }
+.window { padding: 14px; }
+.header { margin-bottom: 10px; }
+.brand { font-size: 20px; font-weight: 700; color: #fff; }
+.brand span { color: #ff5a3c; }
+.sub { font-size: 11px; color: #8a8f9c; }
+.quota-row { display: flex; align-items: center; justify-content: space-between; background: #1a1d25; border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; font-size: 12px; }
+.tiny { background: transparent; border: none; color: #ff5a3c; cursor: pointer; font-size: 14px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.btn { background: #1f2330; color: #e8eaf0; border: 1px solid #2b3042; border-radius: 8px; padding: 8px 6px; font-size: 12px; cursor: pointer; }
+.btn:hover { border-color: #ff5a3c; }
+.btn.primary { background: #ff5a3c; border-color: #ff5a3c; color: #fff; }
+.btn.small { padding: 6px 10px; }
+.status { font-size: 12px; color: #aeb3c2; min-height: 16px; margin-bottom: 10px; }
+.result { background: #1a1d25; border-radius: 10px; padding: 10px; margin-bottom: 10px; border: 1px solid #2b3042; }
+.result-title { font-weight: 600; font-size: 12px; color: #ff5a3c; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.result-body { font-size: 13px; white-space: pre-wrap; line-height: 1.45; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.chat { background: #1a1d25; border-radius: 10px; padding: 10px; margin-bottom: 10px; border: 1px solid #2b3042; }
+.chat-log { max-height: 120px; overflow: auto; font-size: 12px; margin-bottom: 6px; }
+.chat-msg { margin: 4px 0; }
+.chat-msg.user { color: #ff9a7a; }
+.chat-msg.assistant { color: #e8eaf0; }
+.chat-row { display: flex; gap: 6px; }
+.chat-row input { flex: 1; background: #12131a; color: #e8eaf0; border: 1px solid #2b3042; border-radius: 6px; padding: 6px; }
+label { display: block; font-size: 12px; color: #aeb3c2; margin: 8px 0 4px; }
+input[type=text], input[type=password], input[type=number] {
+  width: 100%; background: #12131a; color: #e8eaf0; border: 1px solid #2b3042; border-radius: 6px; padding: 7px; font-size: 12px;
+}
+select {
+  width: 100%; background: #12131a; color: #e8eaf0; border: 1px solid #2b3042; border-radius: 6px; padding: 7px; font-size: 12px;
+}
+[hidden] { display: none !important; }
+.settings { margin-top: 10px; }
+.settings summary { cursor: pointer; color: #ff5a3c; font-size: 12px; }
+.muted { color: #8a8f9c; font-size: 11px; }
+.row-gap { display: flex; gap: 6px; margin: 8px 0; }
+.w-full { width: 100%; }
+.answer-chip { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(57,211,83,0.18); color: #39d353; font-weight: 700; margin: 4px 0; }
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.status-ok { background: #39d353; }
+.status-warn { background: #f5a623; }
+.status-fail { background: #ff5a3c; }
+
+.highlight-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #2b3044;
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: #1f2330;
+  cursor: pointer;
+  user-select: none;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.highlight-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: -1px; pointer-events: none; }
+.switch-track {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  background: #2b3044;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+.switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d7dbe6;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.highlight-switch.is-on .switch-track,
+.highlight-switch input:checked + .switch-track { background: #ff5a3c; }
+.highlight-switch.is-on .switch-thumb,
+.highlight-switch input:checked + .switch-track .switch-thumb { transform: translateX(18px); background: #fff; }
+
+.snap-copy-btn {
+  width: 100%;
+  background: #1f2330;
+  border: 1px dashed #2b3042;
+  border-radius: 8px;
+  color: #e8eaf0;
+  cursor: pointer;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  margin: 6px 0;
+  user-select: text;
+}
+.snap-copy-btn:hover { border-color: #39d353; }
+.snap-copy-btn.copied { border-style: solid; border-color: #white; }
+.snap-copy-status { margin-left: 6px; color: #8a8f9c; font-size: 11px; }
